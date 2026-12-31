@@ -1,0 +1,65 @@
+---
+import '@fontsource-variable/ibm-plex-sans';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import Sidebar from '../components/Sidebar.astro';
+
+interface Props {
+  title?: string;
+  description: string;
+  image?: string;
+  article?: boolean;
+  noindex?: boolean;
+}
+const { title, description, image, article = false, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | Adam Boeglin` : 'Adam Boeglin';
+const url = new URL(Astro.url.pathname, Astro.site);
+const nav = [
+  { href: '/blog/', label: 'Blog' },
+  { href: '/projects/', label: 'Projects' },
+  { href: '/about/', label: 'About' },
+];
+const current = (href: string) => (Astro.url.pathname.startsWith(href) ? 'page' : undefined);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title="Adam Boeglin" href="/rss.xml" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="color-scheme" content="light dark" />
+    <meta property="og:title" content={title ?? 'Adam Boeglin'} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:type" content={article ? 'article' : 'website'} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap">
+        <a class="site-name" href="/">Adam Boeglin</a>
+        <nav aria-label="Main">
+          {nav.map((n) => <a href={n.href} aria-current={current(n.href)}>{n.label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <div class="wrap page">
+      <main id="main"><slot /></main>
+      <Sidebar />
+    </div>
+    <footer class="site-footer">
+      <div class="wrap">
+        <a href="https://github.com/adamrb">GitHub</a>
+        <a href="/rss.xml">RSS feed</a>
+      </div>
+    </footer>
+  </body>
+</html>

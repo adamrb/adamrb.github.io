@@ -1,0 +1,20 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/content';
+const posts = await getPosts();
+const recent = posts.filter((p) => !p.data.archive);
+const archive = posts.filter((p) => p.data.archive);
+---
+
+<Base title="Blog" description="Posts by Adam Boeglin about the things he builds.">
+  <div class="page-head">
+    <h1>Blog</h1>
+    <p>New posts are in the <a href="/rss.xml">RSS feed</a>.</p>
+  </div>
+  {recent.length > 0 && <PostList posts={recent} />}
+  <section class="section">
+    <div class="section-head"><h2>The old blog, 2007 to 2013</h2></div>
+    <PostList posts={archive} compact />
+  </section>
+</Base>

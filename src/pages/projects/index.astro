@@ -1,0 +1,14 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts, isProject } from '../../lib/content';
+const posts = (await getPosts()).filter(isProject);
+---
+
+<Base title="Projects" description="Posts about Adam Boeglin's open source hardware and software projects.">
+  <div class="page-head">
+    <h1>Projects</h1>
+    <p>Posts about things I've built. The code for each one is linked at the top of its post.</p>
+  </div>
+  <PostList posts={posts} showTags={false} />
+</Base>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import FeaturedPosts from '../components/FeaturedPosts.astro';
+import { getPosts } from '../lib/content';
+const posts = (await getPosts()).filter((p) => !p.data.archive);
+const featured = posts.filter((p) => p.data.featured);
+---
+
+<Base description="Posts by Adam Boeglin about the things he builds.">
+  <div class="intro">
+    <h1>Hi, I'm Adam.</h1>
+    <p>
+      I live in Seattle and build hardware and software, mostly because I wanted
+      something to work differently than it did. The code's here, along with notes
+      on how it works.
+    </p>
+  </div>
+  {featured.length > 0 && (
+    <section class="section">
+      <div class="section-head"><h2>Featured</h2></div>
+      <FeaturedPosts posts={featured} />
+    </section>
+  )}
+</Base>

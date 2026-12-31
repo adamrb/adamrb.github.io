@@ -1,0 +1,40 @@
+---
+import Title from './Title.astro';
+import { formatDate, getPosts, postDate, postUrl } from '../lib/content';
+import { profile, repos } from '../data/github';
+const here = Astro.url.pathname;
+// The blog page is already the full list.
+const recent = here.startsWith('/blog/')
+  ? []
+  : (await getPosts()).filter((p) => !p.data.archive && postUrl(p) !== here).slice(0, 5);
+---
+
+<aside class="sidebar" aria-label="Recent posts and GitHub">
+  {recent.length > 0 && (
+    <section>
+      <h2>Recent posts</h2>
+      <ul>
+        {recent.map((p) => (
+          <li>
+            <a href={postUrl(p)}><Title text={p.data.title} /></a>
+            {p.data.draft && <b class="tag">Draft</b>}
+            <time datetime={postDate(p).toISOString().slice(0, 10)}>{formatDate(postDate(p))}</time>
+          </li>
+        ))}
+      </ul>
+      <a class="more" href="/blog/">All posts</a>
+    </section>
+  )}
+  <section>
+    <h2>On GitHub</h2>
+    <ul>
+      {repos.map((r) => (
+        <li>
+          <a href={`${profile}/${r.name}`}>{r.name}</a>
+          <span>{r.about}</span>
+        </li>
+      ))}
+    </ul>
+    <a class="more" href={profile}>All repos</a>
+  </section>
+</aside>

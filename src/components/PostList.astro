@@ -1,0 +1,20 @@
+---
+import Title from './Title.astro';
+import { formatDate, isProject, postDate, postUrl, type Post } from '../lib/content';
+interface Props { posts: Post[]; compact?: boolean; showTags?: boolean }
+const { posts, compact = false, showTags = true } = Astro.props;
+---
+
+<ul class:list={['post-list', { compact }]}>
+  {posts.map((p) => (
+    <li>
+      <time datetime={postDate(p).toISOString().slice(0, 10)}>{formatDate(postDate(p))}</time>
+      <div>
+        <a href={postUrl(p)}><Title text={p.data.title} /></a>
+        {showTags && isProject(p) && <a class="tag quiet" href="/projects/">Project</a>}
+        {p.data.draft && <span class="tag">Draft</span>}
+        {!compact && <p>{p.data.description}</p>}
+      </div>
+    </li>
+  ))}
+</ul>

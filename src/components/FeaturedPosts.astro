@@ -1,0 +1,23 @@
+---
+import Title from './Title.astro';
+import { Image } from 'astro:assets';
+import { formatDate, postDate, postUrl, type Post } from '../lib/content';
+interface Props { posts: Post[] }
+const { posts } = Astro.props;
+---
+
+<div class="cards">
+  {posts.map((p) => (
+    <article class="card">
+      <Image src={p.data.image!} alt={p.data.imageAlt!} widths={[480, 960]} sizes="(max-width: 48rem) 100vw, 30rem" />
+      <div class="card-body">
+        <h3>
+          <a href={postUrl(p)}><Title text={p.data.title} /></a>
+          {p.data.draft && <span class="tag">Draft</span>}
+        </h3>
+        <p>{p.data.description}</p>
+        <p class="muted date"><time datetime={postDate(p).toISOString().slice(0, 10)}>{formatDate(postDate(p))}</time></p>
+      </div>
+    </article>
+  ))}
+</div>

@@ -1,0 +1,6 @@
+---
+// Keeps short hyphenated words such as "e-ink" on one line.
+interface Props { text: string }
+const parts = Astro.props.text.split(/(\S+-\S+)/);
+---
+{parts.map((t, i) => (i % 2 && t.length <= 12 ? <span class="nowrap">{t}</span> : t))}

@@ -1,0 +1,37 @@
+---
+import Title from '../components/Title.astro';
+import { Image, getImage } from 'astro:assets';
+import { render } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { formatDate, getPosts, isProject, parseId, postDate } from '../lib/content';
+
+export async function getStaticPaths() {
+  return (await getPosts()).map((post) => ({ params: { path: parseId(post.id).path }, props: { post } }));
+}
+const { post } = Astro.props;
+const { data } = post;
+const { Content } = await render(post);
+const og = data.image && (await getImage({ src: data.image, width: 1200, format: 'png' }));
+---
+
+<Base title={data.title} description={data.description} image={og?.src} article>
+  <article>
+    <div class="page-head">
+      <h1><Title text={data.title} /></h1>
+      <p class="muted">
+        <time datetime={postDate(post).toISOString().slice(0, 10)}>{formatDate(postDate(post))}</time>
+        {data.updated && <span>, updated {formatDate(data.updated)}</span>}
+        {isProject(post) && <a class="tag quiet" href="/projects/">Project</a>}
+        {data.draft && <span class="tag">Draft</span>}
+      </p>
+      {data.links.length > 0 && (
+        <div class="actions">{data.links.map((l) => <a class="button" href={l.url}>{l.label}</a>)}</div>
+      )}
+    </div>
+    {data.archive && (
+      <p class="note">This is from my old blog. Links and downloads in it have probably stopped working.</p>
+    )}
+    {data.image && <Image class="hero-image" src={data.image} alt={data.imageAlt!} width={1200} loading="eager" />}
+    <div class="prose"><Content /></div>
+  </article>
+</Base>
