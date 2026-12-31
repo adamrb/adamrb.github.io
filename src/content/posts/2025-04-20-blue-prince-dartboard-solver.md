@@ -61,6 +61,6 @@ The inner ring has blue on 5 and 2, which adds up to 7. The square in the bullse
 
 You click the segments and symbols to match what's on your screen, and it shows the math for each ring and the number to press. The whole board is stored in the page's address, so you can share a puzzle with a link. It keeps a history of the puzzles you've entered in your browser's local storage.
 
-It's written in React and TypeScript, the board is an SVG and it runs entirely in the browser on GitHub Pages. It does the math with [fraction.js](https://github.com/rawify/Fraction.js), so dividing by three doesn't leave rounding errors in the answer.
+It's written in [React](https://react.dev/) and [TypeScript](https://www.typescriptlang.org/), the board is an SVG and it runs entirely in the browser on GitHub Pages. It does the math with [fraction.js](https://github.com/rawify/Fraction.js), so dividing by three doesn't leave rounding errors in the answer.
 
-I hadn't seen all of the later symbols when I made it, so I got those rules from online guides and fixed the ones people reported on Reddit and [GitHub](https://github.com/adamrb/blue-prince-dartboard-puzzle-solver/issues). It only takes one symbol per number in the outer ring, and the game can show two. The code is MIT licensed, and the [Blue Prince Wiki](https://blue-prince.fandom.com/wiki/Billiard_Room_Puzzle) has more on the puzzle.
+The solver only takes one symbol per number in the outer ring, and the game [can show two](https://github.com/adamrb/blue-prince-dartboard-puzzle-solver/issues/6). The code is MIT licensed, and the [Blue Prince Wiki](https://blue-prince.fandom.com/wiki/Billiard_Room_Puzzle) has more on the puzzle.
