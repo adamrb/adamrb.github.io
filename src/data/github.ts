@@ -5,6 +5,7 @@ export const repos = [
   { name: 'espresso-deck', about: 'E-ink screen, shot log and coach' },
   { name: 'ha-bookoo-em', about: 'Bookoo pressure gauge in Home Assistant' },
   { name: 'nexus-monitor', about: 'Android app for an EGO Nexus power station' },
+  { name: 'broadside', about: 'Two-phone naval game that works offline' },
   { name: 'ch7218-flash', about: 'Firmware updater for Switch 2 docks' },
   { name: 'bark-detector', about: 'ESP32 stick that hears barking for Home Assistant' },
   { name: 'transom-server', about: 'Sync and transcription for Plaud recorders' },
