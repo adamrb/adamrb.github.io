@@ -29,8 +29,8 @@ don't appear in the RSS feed text, so use `public/images/` and
 `![...](/images/name.png)` if the post needs them there.
 
 Everything is a post. A project is a post with the `project` tag. There are no
-separate project pages. Date a project's post by when the project first went
-public. Don't use a path that matches a repo with its own GitHub Pages site
+separate project pages. Date a project's post by when Adam built it, even if
+the post is written later. Don't use a path that matches a repo with its own GitHub Pages site
 (`/blue-prince-dartboard-puzzle-solver/`).
 
 ## Sidebar
@@ -43,9 +43,11 @@ public repo, add it to `src/data/github.ts`.
 
 Put a project's pictures in `src/assets/projects/<name>/`. Two images in one
 paragraph show side by side. Before adding a photo, look for people,
-reflections, screens, labels and mail in it, and strip the metadata, which can
+reflections, screens, labels, mail and pet tags (phone numbers) in it at full
+size, cover them with a solid patch and not a blur, and strip the metadata, which can
 hold the location (saving it through `sharp` does that). Only use Adam's own
-photos, never a shop's product pictures.
+photos, never a shop's product pictures. If there aren't any, use screenshots
+from the emulator or a rendering of the device's own screen, and say so.
 
 ## Tell the story in order
 
