@@ -2,13 +2,14 @@
 import Base from '../layouts/Base.astro';
 import FeaturedPosts from '../components/FeaturedPosts.astro';
 import { getPosts } from '../lib/content';
+import { siteSchema } from '../lib/schema';
 const posts = (await getPosts()).filter((p) => !p.data.archive);
 const featured = posts.filter((p) => p.data.featured);
 ---
 
-<Base description="Posts by Adam Boeglin about the things he builds.">
+<Base description="Adam Boeglin's blog about the hardware and software he builds in Seattle: Home Assistant, ESP32 boards, Android apps and espresso." schema={siteSchema()}>
   <div class="intro">
-    <h1>Hi, I'm Adam.</h1>
+    <h1>Hi, I'm Adam Boeglin.</h1>
     <p>
       I live in Seattle and build hardware and software, mostly because I wanted
       something to work differently than it did. The code's here, along with notes

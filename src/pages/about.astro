@@ -1,16 +1,20 @@
 ---
 import Base from '../layouts/Base.astro';
+import { aboutSchema } from '../lib/schema';
+const schema = aboutSchema(new URL('/about/', Astro.site).href);
 ---
 
-<Base title="About" description="About Adam Boeglin and this site.">
+<Base title="About" description="Adam Boeglin lives in Seattle and writes about Home Assistant, ESP32 boards and tools for hardware he owns." schema={schema}>
   <div class="page-head"><h1>About</h1></div>
   <div class="prose">
     <p>I'm Adam Boeglin. I live in Seattle.</p>
     <p>
       I started this blog in 2007 to write about porting Linux apps to the iRex iLiad,
       an early e-ink reader. <a href="/blog/">Those posts</a> are still here. These days
-      it's mostly Home Assistant, ESP32 boards, and tools for hardware I own.
+      it's mostly <a href="https://www.home-assistant.io/">Home Assistant</a>, ESP32 boards, and
+      tools for hardware I own. The <a href="/projects/">projects page</a> lists the things I've built.
     </p>
-    <p>My code is on <a href="https://github.com/adamrb">GitHub</a>. If something's broken, open an issue on that project's repo.</p>
+    <p>My code is on <a href="https://github.com/adamrb" rel="me">GitHub</a>. If something's broken, open an issue on that project's repo.</p>
+    <p>I'm also on <a href="https://www.linkedin.com/in/adamboeglin" rel="me">LinkedIn</a> and <a href="https://about.me/adamboeglin" rel="me">about.me</a>.</p>
   </div>
 </Base>

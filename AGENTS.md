@@ -37,7 +37,11 @@ the post is written later. Don't use a path that matches a repo with its own Git
 
 `src/components/Sidebar.astro` shows the five newest posts and Adam's GitHub
 repos on every page. Posts appear by themselves. When a project gets a new
-public repo, add it to `src/data/github.ts`.
+public repo, add it to `src/data/github.ts`, and link the post from the repo's
+README and its website field.
+
+Adam's profiles on other sites are in `src/data/profiles.ts`. They go in the
+footer and the structured data (`src/lib/schema.ts`).
 
 ## Photos
 

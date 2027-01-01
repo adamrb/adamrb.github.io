@@ -58,7 +58,7 @@ img { max-width: 100%; height: auto; }
 .site-header nav a:hover, .site-header nav a[aria-current] { color: var(--text); }
 .site-header nav a[aria-current] { box-shadow: 0 2px 0 var(--accent); }
 .site-footer { border-top: 1px solid var(--line); }
-.site-footer .wrap { display: flex; gap: 1.5rem; padding-block: 1.5rem; }
+.site-footer .wrap { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; padding-block: 1.5rem; }
 
 .intro { max-width: 40rem; }
 .intro p { margin-top: 1rem; font-size: 1.1875rem; color: var(--muted); }
